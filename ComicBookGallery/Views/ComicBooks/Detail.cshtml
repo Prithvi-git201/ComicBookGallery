@@ -1,33 +1,22 @@
-﻿@{
-    Layout = null;
-
+@{
+    ViewData["Title"] = $"{ViewBag.SeriesTitle} #{ViewBag.IssueNumber}";
 }
 
-<!DOCTYPE html>
+<div>
+    <h1>@ViewBag.SeriesTitle</h1>
+    <h2>Issue #@ViewBag.IssueNumber</h2>
+    <h5>Description:</h5>
+    <div>@Html.Raw(ViewBag.Description)</div>
 
-<html>
-<head>
-    <meta name="viewport" content="width=device-width" />
-    <title></title>
-</head>
-<body>
+    @if (ViewBag.Artists != null && ViewBag.Artists.Length > 0) { 
+    <h5>Artists:</h5>
     <div>
-        <h1>@ViewBag.seriesTitle</h1>
-        <h2>Issue #@ViewBag.issueNumber</h2>
-        <h5>Description:</h5>
-        <div>@Html.Raw(ViewBag.description)</div>
-
-        @if (ViewBag.artists.Length > 0) { 
-        <h5>Artists:</h5>
-        <div>
-            <ul>
-                @foreach (var artist in ViewBag.artists)
-                {
-                    <li>@artist </li>
-                }
-            </ul>
-        </div>
-        }
+        <ul>
+            @foreach (var artist in ViewBag.Artists)
+            {
+                <li>@artist</li>
+            }
+        </ul>
     </div>
-</body>
-</html>
+    }
+</div>
